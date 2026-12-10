@@ -1103,6 +1103,43 @@
     .rv{opacity:1 !important;translate:none !important;scale:none !important;transition:none !important}
   }
   @media print{.rv{opacity:1 !important;translate:none !important;scale:none !important}}
+
+  /* ---------- 상단 메뉴: 수강생 포트폴리오 강조 (2026-12 추가) ---------- */
+  .nav-links{align-items:center}
+  .nav-pf{position:relative;display:inline-flex;align-items:center;gap:7px;overflow:hidden;
+    padding:8px 16px;border-radius:999px;white-space:nowrap;
+    font-weight:800;font-size:14px;letter-spacing:-.2px;color:var(--navy-deep);
+    background:linear-gradient(135deg,var(--gold-lt),var(--pink));
+    box-shadow:0 4px 14px rgba(201,164,76,.38);
+    transition:transform .2s ease,box-shadow .2s ease;
+    animation:navPfPulse 2.4s ease-out infinite}
+  .nav-pf::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy-deep);flex:none}
+  .nav-pf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+    transform:translateX(-170%) skewX(-18deg);animation:navPfShine 3.2s ease-in-out 1s infinite}
+  .nav-links a.nav-pf:hover,.nav-pf:hover{color:var(--navy-deep);transform:translateY(-1px);box-shadow:0 8px 20px rgba(201,164,76,.5)}
+  .nav-pf-m{display:none}
+  .nav-pf-m i{font-style:normal}
+  @keyframes navPfPulse{0%{box-shadow:0 4px 14px rgba(201,164,76,.38),0 0 0 0 rgba(201,164,76,.55)}
+    70%{box-shadow:0 4px 14px rgba(201,164,76,.38),0 0 0 9px rgba(201,164,76,0)}
+    100%{box-shadow:0 4px 14px rgba(201,164,76,.38),0 0 0 0 rgba(201,164,76,0)}}
+  @keyframes navPfShine{0%,55%{transform:translateX(-170%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+  .nav-links a{white-space:nowrap}
+  @media(max-width:1100px){
+    .nav-links{gap:16px;font-size:13.5px}
+    .nav .logo span{display:none}
+  }
+  @media(max-width:980px){
+    .nav-links{display:none}
+    .nav-pf-m{display:inline-flex;margin-left:auto;margin-right:10px}
+  }
+  @media(max-width:860px){
+    .nav-pf-m{margin-right:8px;padding:8px 12px;font-size:13px}
+    .nav-pf-m::before{display:none}
+    .nav-pf-m i{display:none}
+    .nav .nav-cta{padding:9px 14px;font-size:13px;white-space:nowrap}
+  }
+  @media(prefers-reduced-motion:reduce){.nav-pf,.nav-pf::after{animation:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LKT1EKCXBX"></script>
@@ -1141,7 +1178,9 @@
       <a href="#curri">커리큘럼</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#location">전국 캠퍼스</a>
+      <a href="/portfolio.html" class="nav-pf">수강생 포트폴리오</a>
     </nav>
+    <a href="/portfolio.html" class="nav-pf nav-pf-m"><i>수강생</i>포트폴리오</a>
     <a href="#contact" class="nav-cta">무료 상담 신청</a>
   </div>
 </header>
