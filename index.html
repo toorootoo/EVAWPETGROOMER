@@ -1140,6 +1140,22 @@
     .nav .nav-cta{padding:9px 14px;font-size:13px;white-space:nowrap}
   }
   @media(prefers-reduced-motion:reduce){.nav-pf,.nav-pf::after{animation:none}}
+
+  /* ---------- 상단 메뉴: 소식 (2026-12 추가) ---------- */
+  .nav-news{font-weight:700;color:var(--ink)}
+  .nav-news-m{display:none}
+  @media(max-width:980px){
+    .nav-news-m{display:inline-block;font-size:14px;margin-right:12px;white-space:nowrap}
+    .nav-pf-m{margin-right:12px}
+  }
+  @media(max-width:860px){
+    .nav-news-m{font-size:13px;margin-right:9px}
+    .nav-pf-m{margin-right:9px}
+  }
+  @media(max-width:380px){
+    .nav .nav-cta{padding:9px 11px}
+    .nav-pf-m{padding:8px 10px}
+  }
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LKT1EKCXBX"></script>
@@ -1179,8 +1195,10 @@
       <a href="#faq">자주 묻는 질문</a>
       <a href="#location">전국 캠퍼스</a>
       <a href="/portfolio.html" class="nav-pf">수강생 포트폴리오</a>
+      <a href="/news.html" class="nav-news">소식</a>
     </nav>
     <a href="/portfolio.html" class="nav-pf nav-pf-m"><i>수강생</i>포트폴리오</a>
+    <a href="/news.html" class="nav-news nav-news-m">소식</a>
     <a href="#contact" class="nav-cta">무료 상담 신청</a>
   </div>
 </header>
@@ -1665,6 +1683,8 @@
         운영: 월~목 11:00~21:30 / 토 11:00~15:00
       </div>
       <div class="foot-links">
+        <a href="/portfolio.html">수강생 포트폴리오</a>
+        <a href="/news.html">소식</a>
         <a href="/reviews.html">수강생 후기</a>
         <a href="/guide.html">애견미용 가이드</a>
         <a href="https://blog.naver.com/evawpet-bundang" target="_blank" rel="noopener">블로그</a>
